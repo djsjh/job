@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mermaid 图表演示全集</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --bg: #1a1a2e;
+    --card-bg: #16213e;
+    --text: #e0e0e0;
+    --accent: #0f3460;
+    --gold: #e94560;
+    --border: #2a2a4a;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #e94560, #f08);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle { text-align:center; color: #888; margin-bottom: 32px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(620px, 1fr));
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(233,69,96,0.15);
+  }
+  .card-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-header .icon { font-size: 1.3rem; }
+  .card-header h2 { font-size: 1rem; font-weight: 600; }
+  .card-header .badge {
+    margin-left: auto;
+    background: var(--accent);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    color: #aac;
+  }
+  .card-body {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: center;
+    background: #f8f9fc;
+  }
+  .card-body .mermaid {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .card-footer {
+    padding: 10px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: #888;
+  }
+  .full-width {
+    grid-column: 1 / -1;
+  }
+  .version-tag {
+    text-align: center;
+    margin-top: 32px;
+    color: #555;
+    font-size: 0.75rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>&#x1F4CA; Mermaid 图表演示全集</h1>
+<p class="subtitle">包含 6 种主流图表类型 · 基础版与样式增强版对比</p>
+
+<div class="grid">
+
+  <!-- ============ 1. 流程图 Flowchart ============ -->
+  <div class="card full-width">
+    <div class="card-header">
+      <span class="icon">&#x1F504;</span>
+      <h2>1. 流程图 (Flowchart) — 用户登录决策树</h2>
+      <span class="badge">graph TD</span>
+    </div>
+    <div class="card-body">
+      <div class="mermaid">
+flowchart TD
+    A[&#x1F4BB; 用户访问登录页] --> B{是否已注册?}
+    B -->|是| C[输入用户名和密码]
+    B -->|否| D[跳转注册页面]
+    D --> D1[填写注册信息]
+    D1 --> D2[邮箱验证]
+    D2 --> D3[注册成功]
+    D3 --> C
+    C --> E{校验账号密码}
+    E -->|校验成功| F{是否开启2FA?}
+    E -->|校验失败| G[显示错误提示]
+    G --> C
+    F -->|是| H[发送验证码]
+    F -->|否| I[直接登录]
+    H --> J{验证码是否正确?}
+    J -->|是| I
+    J -->|否| K[提示验证码错误]
+    K --> H
+    I --> L[&#x2705; 进入系统主页]
+
+    style A fill:#4fc3f7,stroke:#0288d1,color:#000
+    style L fill:#66bb6a,stroke:#2e7d32,color:#000
+    style G fill:#ef5350,stroke:#c62828,color:#fff
+    style K fill:#ffa726,stroke:#e65100,color:#000
+      </div>
+    </div>
+    <div class="card-footer">&#x1F4CC; 适用场景：业务流程梳理、决策逻辑展示、算法路径可视化</div>
+  </div>
+
+  <!-- ============ 2. 时序图 Sequence Diagram ============ -->
+  <div class="card">
+    <div class="card-header">
+      <span class="icon">&#x2194;&#xFE0F;</span>
+      <h2>2. 时序图 — REST API 创建订单</h2>
+      <span class="badge">sequenceDiagram</span>
+    </div>
+    <div class="card-body">
+      <div class="mermaid">
+sequenceDiagram
+    actor U as 用户
+    participant C as 前端 SPA
+    participant G as API Gateway
+    participant O as 订单服务
+    participant I as 库存服务
+    participant P as 支付服务
+    participant DB as PostgreSQL
+
+    U->>C: 点击「提交订单」
+    C->>G: POST /api/v1/orders
+    G->>G: JWT 鉴权
+    G->>O: 转发创建订单请求
+    O->>I: 查询库存 GET /inventory/{sku}
+    I-->>O: 返回库存数量 { stock: 5 }
+    alt 库存充足
+        O->>I: 预扣库存 PATCH /inventory/reserve
+        I-->>O: 预留成功
+        O->>P: 创建支付单 POST /payments
+        P-->>O: 返回支付链接
+        O->>DB: INSERT INTO orders
+        DB-->>O: 订单ID=8848
+        O-->>G: 201 Created
+        G-->>C: { orderId: 8848, payUrl }
+        C-->>U: 跳转支付页面
+    else 库存不足
+        O-->>G: 409 Conflict
+        G-->>C: { error: "库存不足" }
+        C-->>U: 弹窗提示库存不足
+    end
+      </div>
+    </div>
+    <div class="card-footer">&#x1F4CC; 适用场景：API 交互流程、微服务通信、权限校验链路</div>
+  </div>
+
+  <!-- ============ 3. 类图 Class Diagram ============ -->
+  <div class="card">
+    <div class="card-header">
+      <span class="icon">&#x1F3D7;&#xFE0F;</span>
+      <h2>3. 类图 — 订单系统领域模型</h2>
+      <span class="badge">classDiagram</span>
+    </div>
+    <div class="card-body">
+      <div class="mermaid">
+classDiagram
+    class User {
+        +Long id
+        +String username
+        +String email
+        +Role role
+        +login()
+        +logout()
+    }
+    class Order {
+        +Long id
+        +String orderNo
+        +BigDecimal totalAmount
+        +OrderStatus status
+        +LocalDateTime createdAt
+        +submit()
+        +cancel()
+        +pay()
+    }
+    class OrderItem {
+        +Long id
+        +String sku
+        +Integer quantity
+        +BigDecimal unitPrice
+    }
+    class Product {
+        +Long id
+        +String name
+        +BigDecimal price
+        +Integer stock
+    }
+    class Payment {
+        +Long id
+        +String transactionId
+        +PayMethod method
+        +PayStatus status
+        +refund()
+    }
+    class Address {
+        +String province
+        +String city
+        +String detail
+    }
+
+    User "1" --> "*" Order : 创建
+    Order "1" --> "*" OrderItem : 包含
+    OrderItem "*" --> "1" Product : 引用
+    Order "1" --> "1" Payment : 关联
+    User "1" --> "*" Address : 拥有
+    Order "1" --> "1" Address : 收货地址
+
+    class OrderStatus {
+        <<enumeration>>
+        PENDING
+        CONFIRMED
+        SHIPPED
+        DELIVERED
+        CANCELLED
+    }
+    Order --> OrderStatus
+      </div>
+    </div>
+    <div class="card-footer">&#x1F4CC; 适用场景：领域建模、数据库设计前梳理、代码结构文档化</div>
+  </div>
+
+  <!-- ============ 4. 状态图 State Diagram ============ -->
+  <div class="card">
+    <div class="card-header">
+      <span class="icon">&#x1F3AE;</span>
+      <h2>4. 状态机图 — 订单生命周期</h2>
+      <span class="badge">stateDiagram-v2</span>
+    </div>
+    <div class="card-body">
+      <div class="mermaid">
+stateDiagram-v2
+    [*] --> 待支付: 用户提交订单
+    待支付 --> 已取消: 超时30分钟未付 / 用户主动取消
+    待支付 --> 已支付: 支付成功回调
+    已支付 --> 已确认: 商家审核通过
+    已支付 --> 已退款: 商家拒单 / 退款申请
+    已确认 --> 拣货中: 仓库接单
+    拣货中 --> 已出库: 包裹出库扫描
+    已出库 --> 运输中: 快递揽收
+    运输中 --> 已签收: 用户签收
+    已签收 --> 已完成: 7天自动确认
+    已签收 --> 退款中: 用户申请退货
+    退款中 --> 已退款: 退款审批通过
+    已完成 --> [*]
+    已取消 --> [*]
+    已退款 --> [*]
+
+    note right of 待支付: 创建后15分钟内可取消
+    note right of 已支付: 通知商家后台
+  </div>
+    </div>
+    <div class="card-footer">&#x1F4CC; 适用场景：订单/工单流转、工作流引擎、业务流程状态管理</div>
+  </div>
+
+  <!-- ============ 5. ER 图 Entity Relationship ============ -->
+  <div class="card">
+    <div class="card-header">
+      <span class="icon">&#x1F4BE;</span>
+      <h2>5. ER 图 — 博客系统数据模型</h2>
+      <span class="badge">erDiagram</span>
+    </div>
+    <div class="card-body">
+      <div class="mermaid">
+erDiagram
+    USER {
+        bigint id PK
+        varchar username UK
+        varchar email UK
+        varchar password_hash
+        timestamp created_at
+    }
+    ARTICLE {
+        bigint id PK
+        bigint author_id FK
+        varchar title
+        text content_md
+        varchar status
+        timestamp published_at
+    }
+    CATEGORY {
+        int id PK
+        varchar name UK
+        varchar slug UK
+    }
+    TAG {
+        int id PK
+        varchar name UK
+    }
+    COMMENT {
+        bigint id PK
+        bigint article_id FK
+        bigint user_id FK
+        bigint parent_id FK "可为空，支持嵌套回复"
+        text body
+        timestamp created_at
+    }
+    ARTICLE_TAG {
+        bigint article_id FK
+        int tag_id FK
+    }
+
+    USER ||--o{ ARTICLE : 撰写
+    USER ||--o{ COMMENT : 发表
+    ARTICLE ||--o{ COMMENT : 包含
+    ARTICLE }o--|| CATEGORY : 归属
+    ARTICLE ||--o{ ARTICLE_TAG : 拥有
+    TAG ||--o{ ARTICLE_TAG : 关联
+    COMMENT ||--o{ COMMENT : 回复嵌套
+      </div>
+    </div>
+    <div class="card-footer">&#x1F4CC; 适用场景：数据库表结构设计、关系梳理、SQL建表前规划</div>
+  </div>
+
+  <!-- ============ 6. 甘特图 Gantt ============ -->
+  <div class="card full-width">
+    <div class="card-header">
+      <span class="icon">&#x1F4C5;</span>
+      <h2>6. 甘特图 — 电商平台重构项目排期</h2>
+      <span class="badge">gantt</span>
+    </div>
+    <div class="card-body">
+      <div class="mermaid">
+gantt
+    title 电商平台微服务重构 · 项目排期
+    dateFormat  YYYY-MM-DD
+    axisFormat  %m/%d
+    todayMarker stroke-width:3px,stroke:#e94560,opacity:0.5
+
+    section 需求阶段
+    需求调研 &amp; 评审           :done,    req1, 2026-01-06, 7d
+    PRD 撰写                   :done,    req2, after req1, 5d
+    技术方案评审                :active,  req3, after req2, 3d
+
+    section 基础建设
+    CI/CD 流水线搭建           :done,    infra1, 2026-01-10, 6d
+    公共组件库初始化            :         infra2, after infra1, 5d
+    监控 & 日志平台部署         :         infra3, after infra1, 5d
+
+    section 核心开发
+    用户服务拆分                :crit,    dev1, after req3, 14d
+    商品服务拆分                :crit,    dev2, after req3, 12d
+    订单服务拆分                :crit,    dev3, after dev1, 14d
+    支付服务对接                :         dev4, after dev3, 10d
+
+    section 测试阶段
+    单元测试 &amp; 覆盖率达标       :         test1, after dev2, 8d
+    集成测试                    :         test2, after dev4, 7d
+    性能压测                    :         test3, after test2, 5d
+
+    section 上线阶段
+    灰度发布                    :         launch1, after test3, 3d
+    全量上线 + 旧系统下线       :milestone, launch2, after launch1, 0d
+    线上观察 &amp; 值班            :         launch3, after launch1, 7d
+      </div>
+    </div>
+    <div class="card-footer">&#x1F4CC; 适用场景：项目排期规划、里程碑管理、资源分配时间线</div>
+  </div>
+
+</div>
+
+<p class="version-tag">Powered by Mermaid 11 · 所有图表均在浏览器端实时渲染 · 支持导出 SVG/PNG</p>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    securityLevel: 'loose',
+    flowchart: {
+      useMaxWidth: true,
+      htmlLabels: true,
+      curve: 'basis',
+    },
+    sequence: {
+      useMaxWidth: true,
+      showSequenceNumbers: false,
+      actorMargin: 50,
+      messageMargin: 40,
+    },
+    class: {
+      useMaxWidth: true,
+    },
+    state: {
+      useMaxWidth: true,
+    },
+    er: {
+      useMaxWidth: true,
+    },
+    gantt: {
+      useMaxWidth: true,
+      barHeight: 22,
+      fontSize: 12,
+    },
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+/* 
+ ======================== 
+ 长安 (Chang'an) - 优化定制版
+ ======================== 
+ Theme inspired by Tang Dynasty aesthetics and the ancient capital Chang'an.
+ 移除了毛玻璃效果，专注于传统中国风的实色质感、高对比度阅读与排版美化。
+ */ 
+
+ :root { 
+     /* 基础软白与软黑 */
+     --color-white-soft: #F8F7F2; 
+     --color-black-soft: #2C2420;  
+ 
+     /* 核心强调色：朱砂红 */ 
+     --color-primary: #9E2B25;     
+     --color-primary-soft: rgba(158, 43, 37, 0.6);  
+     --color-primary-mute: rgba(158, 43, 37, 0.2);  
+     --color-primary-hover: #B83B35; /* 增加交互反馈色 */
+ } 
+ 
+ /* ===== DARK MODE VARIABLES ===== */ 
+ body[theme-mode="dark"] { 
+     /* 核心背景：深胡桃木色系 */ 
+     --color-background: #2C2420;       
+     --color-background-mute: #332A24;  
+     --color-background-soft: #4A3D34;  
+ 
+     /* 界面各区域实色划分（无玻璃效果） */ 
+     --navbar-background-mac: #2C2420;  /* 顶部导航纯色 */ 
+     --navbar-background: #2C2420;      
+     --chat-background: #241D1A;        /* 聊天区比外围更深一点，凸显内容 */ 
+     
+     /* 气泡颜色重构：增加区分度与边界感 */
+     --chat-background-user: #362D26;   /* 用户气泡：深漆木 */ 
+     --chat-background-assistant: #2C2420; /* AI气泡：融入背景底色 */ 
+ 
+     /* 文字与对比度 */ 
+     --chat-text-user: #F8F7F2;         
+     --color-text: #F8F7F2;             
+     --color-text-secondary: #C0B8B0;   /* 辅助文字颜色 */
+ 
+     /* 交互状态 */ 
+     --color-hover: #413529;            
+     --color-active: #524436;           
+ 
+     /* 边框系统：确保界限清晰但不违和 */ 
+     --color-border: rgba(248, 248, 242, 0.15);     
+     --color-border-soft: rgba(248, 248, 242, 0.08); 
+     
+     /* 列表项适配 */
+     --color-list-item: var(--color-background-soft) !important; 
+     --color-list-item-hover: #524436 !important; 
+ } 
+ 
+ /* ===== LIGHT MODE VARIABLES ===== */ 
+ body[theme-mode="light"] { 
+     /* 核心背景：宣纸色系 */ 
+     --color-background: #F2E6D5;       
+     --color-background-mute: #DFCBB3;  
+     --color-background-soft: #E6D5C0;  
+ 
+     /* 界面各区域实色划分 */ 
+     --navbar-background: #EDE0CC;      
+     --chat-background: #F8F1E7;        /* 聊天区比外围更亮，宣纸白 */ 
+     
+     /* 气泡颜色重构 */
+     --chat-background-user: #EAD8C3;   /* 用户气泡：略深的宣纸色 */ 
+     --chat-background-assistant: #F2E6D5; /* AI气泡：基础宣纸色 */ 
+ 
+     /* 文字与对比度 */ 
+     --color-text: #2C2420;             /* 深胡桃墨色 */ 
+     --color-text-secondary: #5C4E43;   /* 辅助文字 */
+ 
+     /* 交互状态 */ 
+     --color-hover: #EEDDC0;            
+     --color-active: #E8D0A9;           
+ 
+     /* 边框系统 */ 
+     --color-border: rgba(44, 36, 32, 0.15);       
+     --color-border-soft: rgba(44, 36, 32, 0.08);  
+ 
+     --color-white: #F6EBDC;            
+     
+     /* 列表项适配 */
+     --color-list-item: var(--color-background-soft) !important; 
+     --color-list-item-hover: #D9C7B1 !important; 
+ } 
+ 
+ /* ==========================================
+    全局排版与美化 (排除了所有玻璃效果)
+    ========================================== */
+ 
+ /* 1. 基础容器与背景应用 */
+ body, #app, .layout {
+   background-color: var(--color-background) !important;
+   color: var(--color-text) !important;
+   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+ }
+ 
+ /* 修复：内容容器背景色直接使用聊天区变量，界限分明 */
+ #content-container, .chat-main, [class*="chat-container"] { 
+     background-color: var(--chat-background) !important; 
+ } 
+ 
+ /* 侧边栏与导航栏界限 */
+ .sidebar, [class*="sidebar"], [class*="sider"], .header, [class*="header"] {
+   background-color: var(--color-background) !important;
+   border-right: 1px solid var(--color-border-soft) !important;
+   border-bottom: 1px solid var(--color-border-soft) !important;
+ }
+ 
+ /* 2. 聊天气泡排版提升 (实色质感) */
+ 
+ /* 用户气泡 */
+ .message-user, [class*="message"][class*="user"], .message.user, .bubble-user {
+   background-color: var(--chat-background-user) !important;
+   /* 移除所有玻璃效果，改用纯色+细微边框+柔和阴影 */
+   border: 1px solid var(--color-border-soft) !important;
+   border-radius: 12px 12px 4px 12px !important;
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+   color: var(--color-text) !important;
+   padding: 14px 18px !important;
+   margin-bottom: 16px !important;
+ }
+ 
+ /* 针对用户气泡增加朱砂红的点缀标记（可选，提升中国风细节） */
+ .message-user::before {
+   content: "";
+   position: absolute;
+   top: 12px;
+   right: -1px;
+   width: 3px;
+   height: 16px;
+   background-color: var(--color-primary);
+   border-radius: 2px 0 0 2px;
+ }
+ 
+ /* AI回复气泡 */
+ .message-ai, [class*="message"][class*="assistant"], .message.assistant, .bubble-assistant {
+   background-color: var(--chat-background-assistant) !important;
+   border: 1px solid var(--color-border) !important;
+   border-radius: 12px 12px 12px 4px !important;
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+   color: var(--color-text) !important;
+   padding: 14px 18px !important;
+   margin-bottom: 16px !important;
+ }
+ 
+ /* 3. 输入框区域优化 */
+ .input-area, [class*="input-container"], .chat-input {
+   background-color: var(--color-background-mute) !important;
+   border: 1px solid var(--color-border) !important;
+   border-radius: 12px !important;
+   box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05) !important;
+   margin: 0 16px 16px 16px !important;
+   transition: border-color 0.2s ease;
+ }
+ .input-area:focus-within, [class*="input-container"]:focus-within {
+   border-color: var(--color-primary-soft) !important;
+ }
+ 
+ /* 4. 代码块与折叠面板 (修复对比度与排版) */
+ pre, code, .code-block {
+   background-color: var(--color-background-mute) !important;
+   border: 1px solid var(--color-border-soft) !important;
+   border-radius: 8px !important;
+   padding: 12px !important;
+ }
+ 
+ .ant-collapse { 
+     background-color: var(--color-background-mute) !important; 
+     border: 1px solid var(--color-border-soft) !important;
+     border-radius: 8px !important;
+ } 
+ .ant-collapse-content { 
+     background-color: var(--color-background) !important; 
+ } 
+ 
+ /* 5. 按钮与交互元素 */
+ .ant-btn-primary, [class*="btn-primary"] {
+   background-color: var(--color-primary) !important;
+   border-color: var(--color-primary) !important;
+   color: var(--color-white-soft) !important;
+ }
+ .ant-btn-primary:hover, [class*="btn-primary"]:hover {
+   background-color: var(--color-primary-hover) !important;
+   border-color: var(--color-primary-hover) !important;
+ }
+ 
+ /* Bug fixes 动作按钮 */ 
+ .bubble .message-user .message-action-button:hover,
+ .bubble .message-assistant .message-action-button:hover { 
+   background-color: var(--color-hover) !important; 
+ } 
+ 
+ /* 6. 滚动条美化 (实色质感) */
+ ::-webkit-scrollbar {
+   width: 8px !important;
+   height: 8px !important;
+ }
+ ::-webkit-scrollbar-track {
+   background: var(--color-background) !important;
+ }
+ ::-webkit-scrollbar-thumb {
+   background: var(--color-border) !important;
+   border-radius: 4px !important;
+ }
+ ::-webkit-scrollbar-thumb:hover {
+   background: var(--color-border-soft) !important;
+ }
